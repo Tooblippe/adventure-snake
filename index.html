@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snake</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="game-shell">
+      <div class="tabs" role="tablist" aria-label="Snake tabs">
+        <button class="tab-button active" id="play-tab" type="button" data-tab="play">Play</button>
+        <button class="tab-button" id="editor-tab" type="button" data-tab="editor">Level Editor</button>
+        <button class="tab-button" id="settings-tab" type="button" data-tab="settings">Settings</button>
+      </div>
+
+      <section class="panel" id="play-panel">
+        <div class="hud hud-grid">
+          <div>
+            <p class="label">Level</p>
+            <p class="value" id="level-indicator">0</p>
+          </div>
+          <div>
+            <p class="label">Score</p>
+            <p class="value" id="score">0</p>
+          </div>
+          <div>
+            <p class="label">Target</p>
+            <p class="value" id="target-score">20</p>
+          </div>
+          <div>
+            <p class="label">Best</p>
+            <p class="value" id="best-score">0</p>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <canvas
+            id="game"
+            width="800"
+            height="800"
+            aria-label="Snake game board"
+          ></canvas>
+
+          <div class="level-splash" id="level-splash" hidden>
+            <div class="level-splash-star">
+              <span id="level-splash-text">Level 0</span>
+            </div>
+          </div>
+
+          <div class="overlay" id="game-over-overlay" hidden>
+            <div class="overlay-card">
+              <p class="overlay-label">Run Ended</p>
+              <h2 class="overlay-title">Game Over</h2>
+              <p class="overlay-score" id="game-over-score">Score: 0</p>
+              <button id="game-over-ok" type="button">OK</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <p>Use arrow keys or WASD to move.</p>
+          <div class="button-row">
+            <button id="music-toggle" type="button">Music: On</button>
+            <button class="secondary-button" id="restart-level-0" type="button">Start From Level 0</button>
+            <button id="restart" type="button">Restart</button>
+          </div>
+        </div>
+
+        <p class="status" id="status">Press any direction key to start.</p>
+      </section>
+
+      <section class="panel" id="editor-panel" hidden>
+        <div class="editor-toolbar">
+          <label class="field">
+            <span class="label">Level</span>
+            <input id="level-number" type="number" min="0" step="1" value="0">
+          </label>
+          <label class="field">
+            <span class="label">Target Score</span>
+            <input id="editor-target-score" type="number" min="1" step="1" value="20">
+          </label>
+          <label class="field">
+            <span class="label">Background</span>
+            <input id="editor-background-color" type="color" value="#132238">
+          </label>
+          <button class="secondary-button" id="load-level" type="button">Load</button>
+          <button id="save-level" type="button">Save</button>
+          <button class="secondary-button" id="new-level" type="button">New Blank</button>
+          <button class="secondary-button" id="clear-walls" type="button">Clear Walls</button>
+        </div>
+
+        <canvas
+          id="editor"
+          width="800"
+          height="800"
+          aria-label="Level editor board"
+        ></canvas>
+
+        <p class="status" id="editor-status">
+          Drag across the grid to add or remove walls. Saved walls block the snake and food spawns.
+        </p>
+      </section>
+
+      <section class="panel" id="settings-panel" hidden>
+        <div class="settings-card">
+          <div class="settings-row">
+            <div>
+              <p class="label">Snake Speed</p>
+              <p class="settings-value" id="speed-setting-value">Normal (0)</p>
+            </div>
+            <p class="settings-help">Adjust movement speed from 5 steps slower to 5 steps faster.</p>
+          </div>
+
+          <label class="slider-field" for="speed-slider">
+            <span class="slider-mark">-5</span>
+            <input id="speed-slider" type="range" min="-5" max="5" step="1" value="0">
+            <span class="slider-mark">+5</span>
+          </label>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
